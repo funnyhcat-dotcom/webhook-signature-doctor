@@ -1,0 +1,23 @@
+{
+  "team": "payments-platform",
+  "failureStatus": 401,
+  "maxBodyBytes": 1048576,
+  "localDevelopmentPolicy": "Use provider CLI forwarding with real signatures; never disable verification in shared environments.",
+  "loggingPolicy": "Log event id and provider only; never log signatures or secrets.",
+  "providers": [
+    {
+      "name": "stripe",
+      "algorithm": "hmac-sha256",
+      "signatureHeader": "Stripe-Signature",
+      "timestampHeader": "Stripe-Signature",
+      "toleranceSeconds": 300,
+      "secretEnv": "STRIPE_WEBHOOK_SECRET",
+      "rawBody": true,
+      "timingSafeEqual": true,
+      "replayProtection": true,
+      "eventIdStore": "redis:webhook-events",
+      "secretRotation": true,
+      "testVector": "fixture/stripe-signature.json"
+    }
+  ]
+}

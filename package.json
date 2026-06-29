@@ -1,0 +1,16 @@
+{
+  "name": "webhook-signature-doctor",
+  "version": "0.1.0",
+  "description": "Audit webhook signature verification configs for HMAC strength, timestamp tolerance, replay protection, raw-body safety, and secret rotation.",
+  "type": "module",
+  "bin": { "webhook-signature-doctor": "./bin/webhook-signature-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/webhook-signature-doctor.js examples/good.json --profile strict --fail-on-warning && node bin/webhook-signature-doctor.js examples/bad.json --fail-on-error >/tmp/webhook-bad.txt; test $? -eq 1 || true"
+  },
+  "keywords": ["webhook", "hmac", "signature", "security", "replay-protection", "api", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}

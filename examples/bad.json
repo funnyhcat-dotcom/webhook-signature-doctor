@@ -1,0 +1,14 @@
+{
+  "providers": [
+    {
+      "name": "legacy",
+      "algorithm": "sha1",
+      "signatureHeader": "X-Signature",
+      "secret": "super-secret-inline",
+      "rawBody": false,
+      "constantTimeCompare": false,
+      "allowUnsigned": true,
+      "toleranceSeconds": 3600
+    }
+  ]
+}
